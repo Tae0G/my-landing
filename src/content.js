@@ -22,6 +22,8 @@ export const siteContent = {
         description:
           '밴드 프로필과 공연 소식으로 활동을 소개하고,\n함께할 세션을 찾아보세요.',
         accent: '01',
+        image: 'audience-band.jpg',
+        imageAlt: '따뜻한 조명 아래 소규모 무대에서 연주하는 인디 밴드',
       },
       {
         label: '인디 음악 팬',
@@ -29,6 +31,8 @@ export const siteContent = {
         description:
           '관심 장르와 지역을 바탕으로 공연을 발견하고,\n좋아하는 밴드의 소식과 라이브를 만나보세요.',
         accent: '02',
+        image: 'audience-fan.jpg',
+        imageAlt: '핑크빛 조명 아래 공연을 즐기는 관객들',
       },
     ],
   },
@@ -39,19 +43,25 @@ export const siteContent = {
         label: '세션 모집',
         title: '함께할 연주자를 찾아보세요.',
         description:
-          '장르, 지역, 모집 파트와 일정 등 조건을 등록하고,\n연주자를 모집할 수 있습니다.',
+          '장르, 지역, 모집 파트와 일정 등 조건을 등록하고, 연주자를 모집할 수 있습니다.',
+        image: 'feature-session.png',
+        imageAlt: '세션 모집 글과 연주자 찾기를 보여주는 B:Scene 앱 화면',
       },
       {
         label: '밴드와 공연 발견',
         title: '새로운 무대를 찾아보세요.',
         description:
-          '밴드의 활동과 공연 정보를 살펴보고,\n관심 장르와 지역에 맞는 공연을 발견합니다.',
+          '밴드의 활동과 공연 정보를 살펴보고, 관심 장르와 지역에 맞는 공연을 발견합니다.',
+        image: 'feature-concert.png',
+        imageAlt: '인디 밴드 공연 포스터와 예매 정보를 보여주는 B:Scene 앱 화면',
       },
       {
         label: '밴드와 소통',
-        title: '밴드의 이야기를\n가까이 들어보세요.',
+        title: '밴드의 이야기를 가까이 들어보세요.',
         description:
-          '오디오 라이브와 실시간 채팅으로 밴드의 연주와 이야기를,\n가까이 만나고 소통할 수 있습니다.',
+          '오디오 라이브와 실시간 채팅으로 밴드의 연주와 이야기를, 가까이 만나고 소통할 수 있습니다.',
+        image: 'feature-live.png',
+        imageAlt: '오디오 라이브와 실시간 채팅을 보여주는 B:Scene 앱 화면',
       },
     ],
   },

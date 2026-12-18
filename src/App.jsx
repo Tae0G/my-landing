@@ -6,6 +6,7 @@ function App() {
   const { brand, header, hero, audience, features, flow, faq, footer } =
     siteContent
   const logoUrl = `${import.meta.env.BASE_URL}app-logo.png`
+  const imageUrl = (fileName) => `${import.meta.env.BASE_URL}images/${fileName}`
 
   const textWithBreaks = (text) =>
     text.split('\n').map((line, index, lines) => (
@@ -44,17 +45,12 @@ function App() {
             </a>
           </div>
 
-          <div className="hero-art" aria-label="인디 밴드 무대 조명 이미지">
-            <div className="stage-glow stage-glow-left" />
-            <div className="stage-glow stage-glow-right" />
-            <div className="record record-back"><span /></div>
-            <div className="record record-front"><span /></div>
-            <div className="equalizer" aria-hidden="true">
-              {[35, 58, 78, 52, 92, 68, 44, 82, 55].map((height, index) => (
-                <i key={index} style={{ '--bar-height': `${height}%` }} />
-              ))}
-            </div>
-            <div className="live-pill"><span />LIVE</div>
+          <div className="hero-art">
+            <img
+              className="hero-app-image"
+              src={imageUrl('hero-app.png')}
+              alt="B:Scene 밴드 탐색 화면과 오디오 라이브 화면을 보여주는 두 대의 휴대폰"
+            />
           </div>
         </section>
 
@@ -66,10 +62,21 @@ function App() {
           <div className="audience-grid">
             {audience.cards.map((card) => (
               <article className="audience-card" key={card.label}>
-                <span className="card-number">{card.accent}</span>
-                <p className="card-label">{card.label}</p>
-                <h3>{textWithBreaks(card.title)}</h3>
-                <p>{textWithBreaks(card.description)}</p>
+                <div className="audience-image-frame">
+                  <img
+                    className="audience-image"
+                    src={imageUrl(card.image)}
+                    alt={card.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="audience-card-content">
+                  <span className="card-number">{card.accent}</span>
+                  <p className="card-label">{card.label}</p>
+                  <h3>{textWithBreaks(card.title)}</h3>
+                  <p>{textWithBreaks(card.description)}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -81,12 +88,15 @@ function App() {
             <h2>{textWithBreaks(features.title)}</h2>
           </div>
           <div className="feature-grid">
-            {features.cards.map((card, index) => (
+            {features.cards.map((card) => (
               <article className="feature-card" key={card.label}>
-                <div className={`feature-icon feature-icon-${index + 1}`} aria-hidden="true">
-                  {index === 0 && <><span /><span /><span /></>}
-                  {index === 1 && <><span /><i /></>}
-                  {index === 2 && <><span /><i /></>}
+                <div className="feature-art">
+                  <img
+                    src={imageUrl(card.image)}
+                    alt={card.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <p className="card-label">{card.label}</p>
                 <h3>{textWithBreaks(card.title)}</h3>

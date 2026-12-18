@@ -165,116 +165,25 @@ main {
 
 .hero-art {
   position: relative;
-  height: 480px;
-  border-radius: 48px 48px 0 48px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  border-radius: 40px;
   background: var(--warm-gradient);
   overflow: hidden;
   box-shadow: var(--shadow);
 }
 
-.stage-glow {
+.hero-app-image {
   position: absolute;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  filter: blur(20px);
-  opacity: 0.75;
-}
-
-.stage-glow-left {
-  left: -65px;
-  bottom: 80px;
-  background: var(--golden);
-}
-
-.stage-glow-right {
-  right: -70px;
-  top: 35px;
-  background: var(--primary);
-}
-
-.record {
-  position: absolute;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, var(--primary) 0 8%, #151223 9% 20%, transparent 21%),
-    repeating-radial-gradient(circle, #2e2942 0 3px, #242032 4px 7px);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.28);
-}
-
-.record-back {
-  width: 270px;
-  height: 270px;
-  right: -35px;
-  bottom: -55px;
-  opacity: 0.62;
-}
-
-.record-front {
-  width: 210px;
-  height: 210px;
-  left: 52px;
-  bottom: 55px;
-  transform: rotate(-12deg);
-}
-
-.record-front span,
-.record-back span {
-  position: absolute;
-  width: 8px;
-  height: 8px;
   top: 50%;
   left: 50%;
-  border-radius: 50%;
-  background: var(--surface);
+  display: block;
+  width: 188%;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
   transform: translate(-50%, -50%);
-}
-
-.equalizer {
-  position: absolute;
-  left: 50%;
-  top: 84px;
-  width: 290px;
-  height: 150px;
-  display: flex;
-  align-items: flex-end;
-  gap: 11px;
-  transform: translateX(-50%) rotate(-4deg);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.equalizer i {
-  flex: 1;
-  height: var(--bar-height);
-  border-radius: 999px 999px 0 0;
-  background: linear-gradient(to top, var(--orange), #fff1a8);
-  box-shadow: 0 0 18px rgba(255, 122, 0, 0.4);
-}
-
-.live-pill {
-  position: absolute;
-  right: 34px;
-  top: 28px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: rgba(23, 21, 31, 0.6);
-  color: var(--surface);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.live-pill span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ff6a8c;
-  box-shadow: 0 0 10px #ff6a8c;
+  filter: drop-shadow(0 20px 28px rgba(34, 20, 25, 0.24));
 }
 
 .section {
@@ -305,13 +214,39 @@ main {
 }
 
 .audience-card {
-  min-height: 330px;
-  padding: 32px;
+  min-height: 0;
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 28px;
   background: var(--surface);
   box-sizing: border-box;
+  overflow: hidden;
   transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.audience-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.audience-image-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.audience-card:first-child .audience-image {
+  object-position: center 62%;
+}
+
+.audience-card:nth-child(2) .audience-image {
+  object-position: center;
+}
+
+.audience-card-content {
+  padding: 28px 32px 32px;
 }
 
 .audience-card:hover,
@@ -325,7 +260,7 @@ main {
   height: 58px;
   display: grid;
   place-items: center;
-  margin-bottom: 48px;
+  margin-bottom: 20px;
   border-radius: 50%;
   background: var(--lavender);
   color: var(--primary);
@@ -354,7 +289,7 @@ main {
   text-wrap: pretty;
 }
 
-.audience-card > p:last-child,
+.audience-card-content > p:last-child,
 .feature-card > p:last-child {
   margin: 0;
   color: var(--muted);
@@ -371,8 +306,7 @@ main {
 }
 
 .feature-card {
-  min-height: 370px;
-  padding: 24px;
+  padding: 20px;
   border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--surface);
@@ -380,73 +314,30 @@ main {
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.feature-icon {
-  position: relative;
-  height: 154px;
-  margin-bottom: 26px;
+.feature-art {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
   border-radius: 16px;
   background:
     radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.45), transparent 25%),
     var(--lavender);
-  overflow: hidden;
 }
 
-.feature-icon-1 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+.feature-art img {
+  width: 72%;
+  height: auto;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(29, 26, 26, 0.16));
 }
 
-.feature-icon-1 span {
-  width: 18px;
-  border-radius: 999px;
-  background: var(--primary);
-}
-
-.feature-icon-1 span:nth-child(1) { height: 48px; }
-.feature-icon-1 span:nth-child(2) { height: 86px; }
-.feature-icon-1 span:nth-child(3) { height: 64px; }
-
-.feature-icon-2 span,
-.feature-icon-3 span {
-  position: absolute;
-  width: 92px;
-  height: 92px;
-  left: 50%;
-  top: 50%;
-  border: 18px solid var(--primary);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.feature-icon-2 i,
-.feature-icon-3 i {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  right: 58px;
-  bottom: 43px;
-  border-radius: 50%;
-  background: #ff7598;
-  box-shadow: 0 0 18px #ff7598;
-}
-
-.feature-icon-3 span {
-  width: 74px;
-  height: 74px;
-  border-width: 12px;
-  border-radius: 20px;
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.feature-icon-3 i {
-  width: 28px;
-  height: 28px;
-  right: 44px;
-  bottom: 34px;
-  background: var(--surface);
-  box-shadow: 0 8px 20px rgba(240, 69, 121, 0.28);
+.feature-card > p:last-child {
+  word-break: keep-all;
 }
 
 .flow-section {
@@ -700,20 +591,8 @@ footer p {
     padding: 64px 0 44px;
   }
 
-  .hero-art {
-    height: 420px;
-  }
-
   .feature-grid {
     grid-template-columns: 1fr;
-  }
-
-  .feature-card {
-    min-height: 330px;
-  }
-
-  .feature-icon {
-    height: 180px;
   }
 }
 
@@ -772,27 +651,6 @@ footer p {
     width: 100%;
   }
 
-  .hero-art {
-    height: 340px;
-    border-radius: 32px 32px 0 32px;
-  }
-
-  .equalizer {
-    width: 220px;
-    height: 120px;
-  }
-
-  .record-front {
-    width: 180px;
-    height: 180px;
-    left: 24px;
-  }
-
-  .record-back {
-    width: 230px;
-    height: 230px;
-  }
-
   .section {
     padding: 76px 16px;
   }
@@ -815,16 +673,15 @@ footer p {
   }
 
   .audience-card {
-    min-height: 300px;
-    padding: 28px;
+    min-height: 0;
+  }
+
+  .audience-card-content {
+    padding: 24px;
   }
 
   .card-number {
-    margin-bottom: 48px;
-  }
-
-  .feature-card {
-    min-height: 350px;
+    margin-bottom: 18px;
   }
 
   .flow-list li {
