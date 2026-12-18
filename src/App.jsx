@@ -5,6 +5,7 @@ import Waitlist from './components/Waitlist'
 function App() {
   const { brand, header, hero, audience, features, flow, faq, footer } =
     siteContent
+  const logoUrl = `${import.meta.env.BASE_URL}app-logo.png`
 
   const textWithBreaks = (text) =>
     text.split('\n').map((line, index, lines) => (
@@ -19,7 +20,7 @@ function App() {
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#top" aria-label={`${brand} 홈`}>
-            <img className="brand-logo" src="/app-logo.png" alt="" />
+            <img className="brand-logo" src={logoUrl} alt="" />
             <span>{brand}</span>
           </a>
           <nav className="nav-links" aria-label="주요 메뉴">
@@ -133,7 +134,7 @@ function App() {
 
       <footer>
         <a className="brand footer-brand" href="#top">
-          <img className="brand-logo" src="/app-logo.png" alt="" />
+          <img className="brand-logo" src={logoUrl} alt="" />
           <span>{brand}</span>
         </a>
         <p>{footer}</p>
